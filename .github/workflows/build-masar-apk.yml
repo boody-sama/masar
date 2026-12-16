@@ -24,6 +24,8 @@ jobs:
           test -f Masar-Android-Project.zip
           unzip -q Masar-Android-Project.zip -d /tmp/masar-source
           cp -a /tmp/masar-source/Masar-Android-Project/. .
+          sed -i 's/minSdk 23/minSdk 24/' app/build.gradle
+          grep -q 'minSdk 24' app/build.gradle
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
