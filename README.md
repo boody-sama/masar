@@ -2,4 +2,4 @@
 
 Offline personal habit and goals app for Android.
 
-The Android project is being uploaded.
+Android project source is included in Masar-Android-Project.zip. GitHub Actions builds the installable debug APK.
