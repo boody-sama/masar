@@ -2,12 +2,11 @@ name: Build AWARE APK
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, aware-redesign ]
     paths:
       - 'Masar-Android-Project.zip'
       - '.github/workflows/build-masar-apk.yml'
       - 'README.md'
-      - 'Masar-Android-Project.zip'
   workflow_dispatch:
 
 concurrency:
@@ -75,6 +74,7 @@ jobs:
           retention-days: 14
 
       - name: Publish latest APK release
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v3
         with:
           tag_name: latest-apk
