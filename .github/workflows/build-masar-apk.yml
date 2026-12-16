@@ -9,8 +9,12 @@ on:
       - 'README.md'
   workflow_dispatch:
 
+concurrency:
+  group: masar-apk-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -57,3 +61,18 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish latest APK release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: latest-apk
+          name: Latest Masar APK
+          target_commitish: ${{ github.sha }}
+          body: |
+            أحدث نسخة قابلة للتثبيت من تطبيق مَسَار.
+            حمّل app-debug.apk وثبّته على هاتف Android 7.0 أو أحدث.
+          files: app/build/outputs/apk/debug/app-debug.apk
+          overwrite_files: true
+          make_latest: true
+          draft: false
+          prerelease: false
