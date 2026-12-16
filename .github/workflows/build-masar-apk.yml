@@ -1,5 +1,6 @@
 name: Build AWARE APK
 # AWARE 1.2.0: validate the offline interface and project metadata before Gradle.
+# Publish the public latest-apk release only from main after a successful build.
 
 on:
   push:
