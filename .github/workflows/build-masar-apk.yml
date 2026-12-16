@@ -1,4 +1,5 @@
 name: Build AWARE APK
+# AWARE 1.2.0: validate the offline interface and project metadata before Gradle.
 
 on:
   push:
