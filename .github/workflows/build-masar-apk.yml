@@ -1,4 +1,4 @@
-name: Build Masar APK
+name: Build AWARE APK
 
 on:
   push:
@@ -7,6 +7,7 @@ on:
       - 'Masar-Android-Project.zip'
       - '.github/workflows/build-masar-apk.yml'
       - 'README.md'
+      - 'Masar-Android-Project.zip'
   workflow_dispatch:
 
 concurrency:
@@ -31,6 +32,17 @@ jobs:
           sed -i 's/minSdk 23/minSdk 24/' app/build.gradle
           grep -q 'minSdk 24' app/build.gradle
 
+      - name: Validate offline interface
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          html = Path('app/src/main/assets/index.html').read_text(encoding='utf-8')
+          script = html.split('<script>', 1)[1].split('</script>', 1)[0]
+          Path('/tmp/aware-interface.js').write_text(script, encoding='utf-8')
+          PY
+          node --check /tmp/aware-interface.js
+          grep -q "versionName '1.2.0'" app/build.gradle
+          ! grep -q 'android.permission.INTERNET' app/src/main/AndroidManifest.xml
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
@@ -57,7 +69,7 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Masar-Android-APK
+          name: AWARE-Android-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
@@ -66,10 +78,10 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: latest-apk
-          name: Latest Masar APK
+          name: Latest AWARE APK
           target_commitish: ${{ github.sha }}
           body: |
-            أحدث نسخة قابلة للتثبيت من تطبيق مَسَار.
+            أحدث نسخة قابلة للتثبيت من تطبيق AWARE.
             حمّل app-debug.apk وثبّته على هاتف Android 7.0 أو أحدث.
           files: app/build/outputs/apk/debug/app-debug.apk
           overwrite_files: true
