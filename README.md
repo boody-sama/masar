@@ -57,7 +57,7 @@
 
 ## 🧰 للمطورين
 
-- كود تطبيق أندرويد موجود داخل مجلد المشروع المضغوط `AWARE-Android-Project.zip`.
+- كود تطبيق أندرويد موجود داخل مجلد المشروع المضغوط `Masar-Android-Project.zip`.
 - يتم بناء APK تلقائيًا باستخدام **GitHub Actions**.
 - يمكن متابعة سجل البناء من تبويب [Actions](https://github.com/boody-sama/masar/actions).
 
