@@ -73,3 +73,74 @@ main>*{position:relative}.page-title{color:#fff5ec}.page-sub{color:#b2a69c}
 }
 @keyframes aware-glass-in{from{opacity:0;transform:translateY(10px) scale(.992)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.insight-card{animation:none}}
+
+
+/* AWARE 1.4.0 mobile viewport-fit patch */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+}
+body { min-width: 0; }
+#app, .app {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 720px;
+  margin-inline: auto;
+}
+main {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding-inline: clamp(12px, 4vw, 22px);
+}
+main:before {
+  inset: 0 auto auto 0;
+  right: 0;
+  width: auto;
+  max-width: 100%;
+}
+.grid2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+}
+.grid2 > *,
+.card, .item, .stat, .chart-panel, .insight-card {
+  min-width: 0;
+}
+.weekrow {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(3px, 1.5vw, 6px);
+}
+.weekrow > .daybox {
+  min-width: 0;
+  padding-inline: 1px;
+}
+.hero-row { min-width: 0; }
+.hero-row > div:first-child {
+  min-width: 0;
+  flex: 1 1 0;
+}
+.ring { flex: 0 0 88px; }
+.nav {
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: 100%;
+  max-width: 720px;
+  transform: none;
+  padding-left: max(5px, env(safe-area-inset-left));
+  padding-right: max(5px, env(safe-area-inset-right));
+}
+.nav button { min-width: 0; }
+.modal { min-width: 0; max-width: 100%; }
+@media (max-width: 380px) {
+  main { padding-inline: 12px; }
+  .card { padding: 14px; }
+  .hero-row { gap: 10px; }
+  .ring { width: 76px; height: 76px; flex-basis: 76px; }
+  .nav { padding-inline: 4px; }
+  .nav button { font-size: 9px; }
+}
