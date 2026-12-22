@@ -101,12 +101,13 @@ jobs:
 
       - name: Package extracted source for review
         run: |
-          tar -czf AWARE-source-snapshot.tar.gz \
+          tar -czf /tmp/AWARE-source-snapshot.tar.gz \
             --exclude='.git' \
             --exclude='.github' \
             --exclude='*.zip' \
             --exclude='README.md' \
             --exclude='AWARE-source-snapshot.tar.gz' .
+          cp /tmp/AWARE-source-snapshot.tar.gz ./AWARE-source-snapshot.tar.gz
 
       - name: Upload extracted source snapshot
         uses: actions/upload-artifact@v4
