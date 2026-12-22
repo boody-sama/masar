@@ -10,6 +10,7 @@ on:
       - 'AWARE-typography-1.3.0-patch.zip'
       - '.github/workflows/build-masar-apk.yml'
       - 'README.md'
+      - 'aware-preview-source/**'
   workflow_dispatch:
 
 concurrency:
@@ -47,6 +48,13 @@ jobs:
           cp /tmp/aware-typography/build-assets/aware-typography.css app/src/main/assets/
           cp /tmp/aware-typography/build-assets/aware-typography.js app/src/main/assets/
           python3 scripts/apply-aware-typography.py
+
+      - name: Apply AWARE glass identity and geometric section patterns
+        run: |
+          test -f aware-preview-source/apply-identity.py
+          test -s aware-preview-source/aware-glass-theme.css
+          cp aware-preview-source/aware-glass-theme.css app/src/main/assets/
+          python3 aware-preview-source/apply-identity.py
           python3 - <<'PY'
           from pathlib import Path
           import re
