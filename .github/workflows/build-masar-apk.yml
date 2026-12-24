@@ -101,7 +101,7 @@ jobs:
           node --check app/src/main/assets/aware-typography.js
           grep -q "versionName '1.5.0'" app/build.gradle
           grep -q 'data-aware-typography="true"' app/src/main/assets/index.html
-          grep -q 'AWARE offline help assistant + first-run guided tour' app/src/main/assets/index.html
+          grep -q 'AWARE 1.5.0: local help and guided onboarding' app/src/main/assets/index.html
           grep -q 'aware-helper-form' app/src/main/assets/index.html
           grep -q 'aware-first-run-guide-v1' app/src/main/assets/index.html
           test -s app/src/main/assets/fonts/aware-dark.woff2
